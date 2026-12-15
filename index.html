@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Aetherhold</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23102033' d='M0 0H48V48H0Z'/%3E%3Cpath fill='%23ffd276' d='M24 1L45 24L24 47L3 24Z'/%3E%3Cpath fill='%2324bea7' d='M24 7L39 24L24 41L9 24Z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html,body,#canvas{margin:0;padding:0;border:0;overflow:hidden;touch-action:none}
+body{background:#09121c;color:#fff4d4}
+#canvas{display:block;outline:none}
+#load{position:fixed;inset:0;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at center,#183d4c,#0e1b2d 52%,#080f1c)}
+h1{letter-spacing:.16em;text-transform:uppercase;font:normal clamp(26px,5vw,62px) Georgia,serif;letter-spacing:.13em;margin:12px}
+p{font:600 13px system-ui;letter-spacing:.14em;color:#eed39e;text-transform:uppercase;margin-top:25px}
+progress{width:min(380px,68vw);height:5px;accent-color:#7be1cb}
+progress::-webkit-progress-bar{background:#050f1e}
+progress::-webkit-progress-value{background:#7be1cb}
+</style>
+
+</head>
+<body>
+<canvas id="canvas" tabindex="0" aria-label="Aetherhold. Press H for the field guide."></canvas>
+<div id="load"><main>
+<svg width="112" height="88" viewBox="0 0 112 88" aria-hidden="true">
+<path fill="#ffcf72" d="M0 11L41 23L56 3L71 23L112 11L102 26L79 34L85 42L56 85L27 42L33 34L10 26Z"/>
+<path fill="#122638" d="M56 11L79 42L56 76L33 42Z"/>
+<path fill="#31cbb7" d="M56 18L74 42L56 69L38 42Z"/>
+<path fill="#b1fff2" d="M56 18V42H38Z"/><path fill="#1588a1" d="M56 69V42H74Z"/>
+<path fill="#fff9cd" d="M56 29L64 42L56 55L48 42Z"/>
+</svg>
+<h1>Aetherhold</h1>
+<progress id="progress"></progress>
+<p id="message">Preparing the valley</p>
+<noscript>This game requires JavaScript and WebGL 2.</noscript>
+</main></div>
+<script src="index.js"></script>
+<script>
+const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5256180,"index.wasm":37685705},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+document.getElementById("canvas").addEventListener("contextmenu", event => event.preventDefault());
+const game=new Engine(config);
+const bar=document.getElementById("progress");
+function fail(error){
+  document.getElementById("message").textContent=String(error);
+  bar.hidden=true;
+}
+const missing=Engine.getMissingFeatures({threads:false});
+if(missing.length) fail("Your browser needs "+missing.join(", "));
+else game.startGame({onProgress(done,total){
+  if(total>0){bar.max=total;bar.value=done;}
+}}).then(()=>document.getElementById("load").remove(),fail);
+</script>
+</body>
+</html>
+
